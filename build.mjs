@@ -99,7 +99,10 @@ function page(
 ${noindex ? '<meta name="robots" content="noindex">' : ""}${path === "/404.html" ? "" : `<link rel="canonical" href="${domain + path}">`}
 <meta property="og:title" content="${e(full)}"><meta property="og:description" content="${e(description)}"><meta property="og:site_name" content="Crown of Phases">
 <meta property="og:url" content="${domain + path}"><meta property="og:type" content="${schema?.["@type"] === "CreativeWork" ? "article" : "website"}">
-<meta property="og:image" content="${domain}/assets/moonrise.webp"><meta property="og:image:alt" content="A golden crescent reflected on a mountain lake.">
+${path === "/" ? `<meta property="og:image" content="${domain}/assets/crown-of-phases.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crown of Phases by Chad T. A golden crescent over a lake beside the poem Her Tone on parchment.">` : `<meta property="og:image" content="${domain}/assets/moonrise.webp"><meta property="og:image:alt" content="A golden crescent reflected on a mountain lake.">`}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Crown of Phases">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
