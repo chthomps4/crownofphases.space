@@ -53,3 +53,9 @@ The first command validates without saving. The second updates the local catalog
 Vercel builds this repository’s `main` branch and serves only `dist/`. Cloudflare manages DNS. The preferred origin is [crownofphases.space](https://crownofphases.space/). The www hostname redirects to the same path on the preferred origin. After a release, verify the deployed commit, both hostnames, a deep poem link, search, [RSS](https://crownofphases.space/feed.xml) and the [sitemap](https://crownofphases.space/sitemap.xml). For a rollback, revert the release commit and verify the resulting build.
 
 Poetry © Chad T. All rights reserved. Cormorant Garamond is distributed under the [SIL Open Font License](assets/OFL.txt).
+
+## Search and reader quality
+
+Use the [repeatable search and performance audit](SEARCH_AUDIT_PROMPT.md) after a redesign. Every production build runs the release tests and the static crawl in `test/seo.mjs`. This checks links, canonical URLs, breadcrumbs, public identity, title and description uniqueness, poem text, the first-line index, feed and sitemap. The site builds the [first-line index](https://crownofphases.space/first-lines/) from each published manuscript. `search.mjs` assembles the page descriptions and structured data. New poems receive an opening excerpt automatically. Optional descriptions can be added individually after checking the poem.
+
+For ordinary releases, the sitemap at `/sitemap.xml` updates with the build. Preserve the Google verification TXT record in DNS.

@@ -1,8 +1,15 @@
-import { mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  readFileSync,
+  mkdirSync,
+  writeFileSync,
+  cpSync,
+  rmSync,
+} from "node:fs";
 import { loadCatalog } from "./catalog.mjs";
 const { poems, collections } = loadCatalog();
-const domain = "https://crownofphases.space";
-const facebook = "https://www.facebook.com/Crownofphases/";
+import { domain, facebook, graph, poemDescription } from "./search.mjs";
+const poemList = (items) => items.map((p) => [p.title, poemUrl(p)]);
 const poemUrl = (p) => "/poetry/" + p.slug + "/";
 const sequenceUrl = (c) => "/collections/" + c.slug + "/";
 const find = (slug) => poems.find((p) => p.slug === slug);
@@ -62,9 +69,18 @@ function header(active) {
  <a class="saved" href="/saved/" aria-label="Saved poems" ${active === "Saved" ? 'aria-current="page"' : ""}>${icon("bookmark")}<span>Saved</span></a>
  <button id="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu">${icon("menu")}${icon("close")}</button></div></div></header>`;
 }
-const footer = `<footer class="foot"><div class="wrap"><div>${brand}<p>Original poetry by <a href="/about/">Chad T.</a></p></div><nav aria-label="More from Crown of Phases"><a href="/poetry/">All poems</a><a href="/collections/">Collections</a><a href="/collections/after-hours/">After Hours</a><a href="/saved/">Saved poems</a></nav>
+const footer = `<footer class="foot"><div class="wrap"><div>${brand}<p>Original poetry by <a href="/about/">Chad T.</a></p></div><nav aria-label="More from Crown of Phases"><a href="/poetry/">All poems</a><a href="/first-lines/">First lines</a><a href="/collections/">Collections</a><a href="/collections/after-hours/">After Hours</a><a href="/saved/">Saved poems</a></nav>
 <nav aria-label="Elsewhere"><a href="${facebook}">Crown on Facebook ${icon("external")}</a><a href="https://www.parallaxhearts.org/music/">Parallax Hearts music ${icon("external")}</a><a href="/feed.xml">Poetry feed</a></nav>
 <div class="legal">© Chad T. · All rights reserved.<a href="#top">Back to top ↑</a></div></div></footer>`;
+// New deployments immediately load the current script and styles even
+// when a browser still has cached assets from an older daily edition.
+const version = (name) =>
+  createHash("sha256")
+    .update(readFileSync("assets/" + name))
+    .digest("hex")
+    .slice(0, 12);
+const jsVersion = version("site.js"),
+  cssVersion = version("site.css");
 const pages = [];
 const write = (name, body) => {
   const dest = "dist/" + name;
@@ -73,14 +89,14 @@ const write = (name, body) => {
 };
 rmSync("dist", { recursive: true, force: true });
 cpSync("assets", "dist/assets", { recursive: true });
-const byline = { "@type": "Person", name: "Chad T.", url: domain + "/about/" };
+
 function page(
   path,
   title,
   description,
   body,
   active = "",
-  schema = null,
+  options = null,
   style = "",
 ) {
   const noindex = ["/saved/", "/404.html"].includes(path);
@@ -96,21 +112,37 @@ function page(
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(full)}</title><meta name="description" content="${e(description)}">
 <meta name="author" content="Chad T."><meta name="theme-color" content="#0b141c">
-${noindex ? '<meta name="robots" content="noindex">' : ""}${path === "/404.html" ? "" : `<link rel="canonical" href="${domain + path}">`}
+${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}${path === "/404.html" ? "" : `<link rel="canonical" href="${domain + path}">`}
 <meta property="og:title" content="${e(full)}"><meta property="og:description" content="${e(description)}"><meta property="og:site_name" content="Crown of Phases">
-<meta property="og:url" content="${domain + path}"><meta property="og:type" content="${schema?.["@type"] === "CreativeWork" ? "article" : "website"}">
-${path === "/" ? `<meta property="og:image" content="${domain}/assets/crown-of-phases.jpg">
+<meta property="og:url" content="${domain + path}"><meta property="og:type" content="${options?.poem ? "article" : "website"}">
+${
+  path === "/"
+    ? `<meta property="og:image" content="${domain}/assets/crown-of-phases.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Crown of Phases by Chad T. A golden crescent over a lake beside the poem Her Tone on parchment.">` : `<meta property="og:image" content="${domain}/assets/moonrise.webp"><meta property="og:image:alt" content="A golden crescent reflected on a mountain lake.">`}
+<meta property="og:image:alt" content="Crown of Phases by Chad T. A golden crescent over a lake beside the poem Her Tone on parchment.">`
+    : `<meta property="og:image" content="${domain}/assets/moonrise.webp"><meta property="og:image:alt" content="A golden crescent reflected on a mountain lake.">`
+}
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${e(full)}"><meta name="twitter:description" content="${e(description)}">
+<meta name="twitter:image" content="${domain}/assets/${path === "/" ? "crown-of-phases.jpg" : "moonrise.webp"}">
+<link rel="author" href="/about/">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Crown of Phases">
-<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon.png" sizes="512x512" type="image/png">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-${path === "/" ? '<link rel="preload" as="image" href="/assets/moonrise.webp">' : ""}
-<link rel="stylesheet" href="/assets/site.css">
-<script defer src="/assets/site.js"></script>
-${schema ? `<script type="application/ld+json">${tags({ "@context": "https://schema.org", url: domain + path, ...schema })}</script>` : ""}
+${
+  path !== "/404.html"
+    ? `<link rel="preload" as="image" href="/assets/moonrise-mobile.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/moonrise.webp" media="(width > 760px)" fetchpriority="high">`
+    : ""
+}
+${path === "/" ? '<link rel="preload" href="/assets/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>' : ""}
+<link rel="stylesheet" href="/assets/site.css?v=${cssVersion}">
+<script defer src="/assets/site.js?v=${jsVersion}"></script>
+${!noindex ? `<script type="application/ld+json">${tags(graph(path, title, description, options))}</script>` : ""}
 </head><body class="${style}">${header(active)}<main id="main" tabindex="-1">${body}</main>${footer}<div id="toast" role="status" aria-live="polite"></div></body></html>`,
   );
 }
@@ -155,7 +187,7 @@ const home = `<section class="hero"><div class="wrap spread">
  <div class="actions"><a class="btn" href="/poetry/">Explore poems ${icon("arrow")}</a><a class="random needs-js" href="/poetry/">${icon("shuffle")} Surprise me</a></div>
  </div>
  <div class="feature" aria-label="Featured poetry" role="region" aria-roledescription="carousel">
- <div class="leaves" aria-live="polite">${features.map((p, i) => `<a class="leaf" aria-label="Read ${e(p.title)}" href="${poemUrl(p)}" ${i ? "hidden" : ""}>${paper(p, true)}</a>`).join("")}</div>
+ <div class="leaves" aria-live="polite">${features.map((p, i) => `<a class="leaf" href="${poemUrl(p)}" ${i ? "hidden" : ""}><span class="visually-hidden">Read </span>${paper(p, true)}</a>`).join("")}</div>
  <div class="pager needs-js"><button type="button" data-slide="-1" aria-label="Previous featured poem">${icon("back")}</button><span><b id="current">01</b> <i></i> ${String(features.length).padStart(2, "0")}</span><button type="button" data-slide="1" aria-label="Next featured poem">${icon("arrow")}</button></div>
  </div>
  </div></section>
@@ -177,15 +209,10 @@ const home = `<section class="hero"><div class="wrap spread">
 page(
   "/",
   "Crown of Phases",
-  "Original poetry by Chad T. Read about women’s lives, desire, wit and the moon. Browse the latest poems or find a favorite by a line.",
+  "Crown of Phases is a collection of original poems by Chad T. about women’s lives, love, desire and loss. Find a favorite by its first line.",
   home,
   "Home",
-  {
-    "@type": "WebSite",
-    name: "Crown of Phases",
-    author: byline,
-    sameAs: facebook,
-  },
+  null,
   "home",
 );
 
@@ -219,6 +246,7 @@ for (const saved of [false, true]) {
       saved ? "Your bookmarks stay in this browser." : "",
     ) +
     `<section class="wrap library" data-library="${saved ? "saved" : "all"}">
+ ${saved ? "" : `<div class="archive-links"><a href="/first-lines/">Browse by first line ${icon("arrow")}</a><a href="/collections/">Read a collection ${icon("arrow")}</a></div>`}
  <form id="filters" class="needs-js" role="search" action="/poetry/">
  <label class="search">${icon("search")}<input name="q" type="search" id="find" placeholder="Search by title, word or line…" aria-label="Find a poem" autocomplete="off"></label>
  <label><span>Collection</span><select name="collection" aria-label="Collection"><option value="">All collections</option>${options(shelves.map((c) => [c.slug, c.name]))}</select></label>
@@ -227,7 +255,7 @@ for (const saved of [false, true]) {
  </form>
  <div class="result-info needs-js"><span id="count" role="status"></span><button id="clear" type="button" hidden>Clear filters</button>
  <a class="random" href="/poetry/">${icon("shuffle")} Surprise me</a></div>
- <div id="results" class="grid${saved ? " needs-js" : ""}">${poems.map((p) => card(p)).join("")}</div>
+ <h2 class="visually-hidden">Poem results</h2><div id="results" class="grid${saved ? " needs-js" : ""}">${poems.map((p) => card(p)).join("")}</div>
  <div id="empty" hidden><h2>No matching poems</h2><p>Try a shorter phrase or clear the filters.</p></div>
  ${saved ? `<div id="no-saves" hidden>${icon("bookmark")}<h2>Keep a poem for later</h2><p>Use the bookmark beside any poem to find it here.</p><a class="btn" href="/poetry/">Browse poems ${icon("arrow")}</a></div><noscript><p>Saving poems needs JavaScript in this browser.</p><a href="/poetry/">Read the archive</a></noscript>` : ""}
  <button id="more" class="needs-js" type="button" hidden>Show more poems ${icon("plus")}</button></section>`;
@@ -236,10 +264,10 @@ for (const saved of [false, true]) {
     saved ? "Saved poems" : "All poems by Chad T.",
     saved
       ? "Revisit the poems you saved on this device."
-      : "Search the complete Crown of Phases poetry archive by a line, a title, a theme or a collection.",
+      : `Find one of ${poems.length} poems by Chad T. Search for a line you remember, browse titles or explore poems about love, womanhood and grief.`,
     body,
     saved ? "Saved" : "Poems",
-    { "@type": "CollectionPage", name: saved ? "Saved poems" : "Poems" },
+    saved ? null : { name: "All poems", items: poemList(poems) },
   );
 }
 page(
@@ -247,35 +275,26 @@ page(
   "Poetry collections",
   "Read Crown of Phases in curated sequences, from Women of the Moon to After Hours.",
   intro("Crown of Phases", "Collections") +
-    `<section class="wrap part"><div class="grid shelves">${shelves.map(collectionTile).join("")}</div></section>`,
+    `<section class="wrap part"><h2 class="visually-hidden">Reading sequences</h2><div class="grid shelves">${shelves.map(collectionTile).join("")}</div></section>`,
   "Collections",
-  { "@type": "CollectionPage", name: "Collections" },
+  { name: "Collections", items: shelves.map((c) => [c.name, sequenceUrl(c)]) },
 );
 for (const c of collections) {
   const isNight = c.slug === "after-hours";
   const list = c.poems.map(find);
   const path = sequenceUrl(c);
-  const context = "?collection=" + c.slug;
+
   page(
     path,
     c.name,
     c.description,
     `<div class="sequence-intro"><div class="wrap"><a class="return" href="/collections/">${icon("back")} All collections</a>
  <div class="small">${isNight ? "Intimate poems · " : ""}${list.length} poems</div><h1>${e(c.name)}</h1><p>${e(c.description)}</p>
- <a class="btn" href="${poemUrl(list[0]) + context}">Start reading ${icon("arrow")}</a></div></div>
- <section class="wrap part"><ol class="reading-order">${list.map((p, i) => `<li><small>${String(i + 1).padStart(2, "0")}</small><a href="${poemUrl(p) + context}"><h2>${e(p.title)}</h2><p>${e(p.lines[0])}</p>${icon("arrow")}</a>${bookmark(p)}</li>`).join("")}</ol>
- ${["same-weather", "the-things-we-choose"].includes(c.slug) ? '<a class="outro" href="https://www.parallaxhearts.org/music/">Listen to Parallax Hearts ↗</a>' : ""}</section>`,
+ <a class="btn" href="${poemUrl(list[0])}" data-collection="${c.slug}">Start reading ${icon("arrow")}</a></div></div>
+ <section class="wrap part"><ol class="reading-order">${list.map((p, i) => `<li><small>${String(i + 1).padStart(2, "0")}</small><a href="${poemUrl(p)}" data-collection="${c.slug}"><h2>${e(p.title)}</h2><p>${e(p.lines[0])}</p>${icon("arrow")}</a>${bookmark(p)}</li>`).join("")}</ol>
+ ${["same-weather", "the-things-we-choose"].includes(c.slug) ? `<a class="outro" href="https://www.parallaxhearts.org/music/">Listen to Parallax Hearts ${icon("external")}</a>` : ""}</section>`,
     isNight ? "After Hours" : "Collections",
-    {
-      "@type": "CollectionPage",
-      name: c.name,
-      description: c.description,
-      hasPart: list.map((p) => ({
-        "@type": "CreativeWork",
-        name: p.title,
-        url: domain + poemUrl(p),
-      })),
-    },
+    { name: c.name, items: poemList(list) },
     isNight ? "after" : "",
   );
 }
@@ -289,7 +308,14 @@ for (const [i, p] of poems.entries()) {
   const groups = p.collections.map((name) =>
     collections.find((c) => c.name === name),
   );
-  const related = [...new Set(groups.flatMap((c) => c.poems))]
+  const related = [
+    ...new Set(
+      groups.flatMap((c) => {
+        const pos = c.poems.indexOf(p.slug);
+        return [...c.poems.slice(pos + 1), ...c.poems.slice(0, pos)];
+      }),
+    ),
+  ]
     .filter((s) => s !== p.slug)
     .map(find);
   const similar = poems.filter(
@@ -301,7 +327,7 @@ for (const [i, p] of poems.entries()) {
   const body = `<div class="leaf-stage"><div class="reader-wrap" data-poem="${p.slug}">
  <div class="read-tools"><a id="return" href="/poetry/">${icon("back")} All poems</a>
  <div class="reader-settings needs-js">
- <button id="smaller" aria-label="Decrease text size" title="Smaller text">A−</button><button id="larger" aria-label="Increase text size" title="Larger text">A+</button>
+ <button id="smaller" aria-label="A− Decrease text size" title="Smaller text">A−</button><button id="larger" aria-label="A+ Increase text size" title="Larger text">A+</button>
  <button id="plain" aria-label="Plain paper" aria-pressed="false" title="Toggle plain paper">${icon("paint")}</button>
  <button id="share" aria-label="Share poem" title="Share poem">${icon("share")}</button>
  ${bookmark(p)}</div></div>
@@ -311,30 +337,16 @@ for (const [i, p] of poems.entries()) {
  <section class="reader-wrap details"><p class="small">${p.debut === "website" ? "Website premiere · " : ""}<time datetime="${p.date}">${date(p.date)}</time> · <a href="/about/">Chad T.</a></p>
  ${groups.length ? `<p>In ${groups.map((c) => `<a href="${sequenceUrl(c)}">${e(c.name)}</a>`).join(" · ")}</p>` : ""}
  <p class="topics">${p.themes.map((t) => `<a href="/poetry/?theme=${encodeURIComponent(t)}">${e(t)}</a>`).join("   ")}</p>
- ${p.music.map((m) => `<p>Companion music · <a href="${e(m.url)}">${e(m.title)} by ${e(m.credit)} ↗</a></p>`).join("")}
- ${p.facebook.length ? `<p class="post-links">${p.facebook.map((link, n) => `<a href="${e(link)}">Facebook post${p.facebook.length > 1 ? " " + (n + 1) : ""} ↗</a>`).join(" · ")}</p>` : ""}
+ ${p.music.map((m) => `<p>Companion music · <a href="${e(m.url)}">${e(m.title)} by ${e(m.credit)} ${icon("external")}</a></p>`).join("")}
+ ${p.facebook.length ? `<p class="post-links">${p.facebook.map((link, n) => `<a href="${e(link)}">Facebook post${p.facebook.length > 1 ? " " + (n + 1) : ""} ${icon("external")}</a>`).join(" · ")}</p>` : ""}
  </section><section class="wrap part more-reading"><div class="section-top"><h2>Keep reading</h2><a href="/poetry/">All poems ${icon("arrow")}</a></div><div class="grid">${recommendations.map((q) => card(q)).join("")}</div></section>`;
   page(
     path,
     p.title + " — Chad T.",
-    initial(p),
+    poemDescription(p),
     body,
     "Poems",
-    {
-      "@type": "CreativeWork",
-      name: p.title,
-      author: byline,
-      inLanguage: "en",
-      datePublished: p.date,
-      genre: "Poetry",
-      text: p.lines.join("\n"),
-      copyrightHolder: byline,
-      isPartOf: groups.map((c) => ({
-        "@type": "CreativeWorkSeries",
-        name: c.name,
-        url: domain + sequenceUrl(c),
-      })),
-    },
+    { poem: p, collections: groups },
     "reader",
   );
 }
@@ -343,12 +355,60 @@ page(
   "About Chad T.",
   "Meet Chad T., the poet behind Crown of Phases and the music of Parallax Hearts.",
   `<section class="about"><div class="wrap"><p class="byline">About the poet</p><h1>Chad T.</h1>
-<p>Chad T. writes Crown of Phases. His poems follow women through the choices they make for themselves, from the seat one takes at a concert to the conversation another finishes on her own terms.</p>
-<p>There’s room here for grief, for desire, and for the woman who steers a bowling ball with her hips.</p>
-<p>The music came first. In <a href="/collections/same-weather/">Same Weather</a>, six poems trace the connection between Crown of Phases and the songs of <a href="https://www.parallaxhearts.org/">Parallax Hearts</a>.</p>
-<div class="actions"><a class="btn" href="/poetry/">Read the poems ${icon("arrow")}</a><a href="${facebook}">Crown on Facebook ↗</a></div></div></section>`,
+<p>Chad T. writes Crown of Phases, a collection of poems about women’s lives, love, desire and loss. In <a href="/poetry/one-ticket/">One Ticket</a>, a woman goes to hear a band on her own. In <a href="/poetry/her-tone/">Her Tone</a>, she drives past her own house, looking for the words to tell a man he hurt her.</p>
+<p>There’s also the woman who <a href="/poetry/body-english/">steers a bowling ball with her hips</a>.</p>
+<p>The music came first. In <a href="/collections/same-weather/">Same Weather</a>, six poems trace the connection between Crown of Phases and <a href="https://www.parallaxhearts.org/author/chad-t">Chad’s music as Parallax Hearts</a>.</p>
+<div class="actions"><a class="btn" href="/poetry/">Read the poems ${icon("arrow")}</a><a href="${facebook}">Crown on Facebook ${icon("external")}</a></div></div></section>
+<section class="wrap part reading-guide"><h2>Finding a poem</h2>
+<dl>
+<dt>Where should I start?</dt>
+<dd>Try <a href="/collections/what-women-know/">What Women Know</a> for a woman’s eye on love and ordinary life. For something more intimate, begin with <a href="/poetry/the-sleeve/">The Sleeve</a> in <a href="/collections/after-hours/">After Hours</a>.</dd>
+<dt>What if I remember only a few words?</dt>
+<dd>Type them into <a href="/poetry/#find">the poem search</a>. Even <a href="/poetry/?q=her+own+driveway">her own driveway</a> will find <em>Her Tone</em>. You can also browse the <a href="/first-lines/">index of first lines</a>.</dd>
+<dt>How do I keep a poem?</dt>
+<dd>Tap the bookmark beside a poem. <a href="/saved/">Saved poems</a> stay in this browser. To take a poem to another device, use the share button on its page.</dd>
+<dt>Where can I read new work?</dt>
+<dd>The <a href="/poetry/">archive</a> opens with the newest poems. Follow the <a href="/feed.xml">RSS feed</a> in a feed reader or visit <a href="${facebook}">Crown of Phases on Facebook</a>.</dd>
+</dl></section>`,
   "About",
-  { "@type": "ProfilePage", mainEntity: byline },
+  { name: "Chad T." },
+);
+// This server-rendered index also works when search scripts or storage are unavailable.
+const sortKey = (p) =>
+  p.lines[0]
+    .normalize("NFKD")
+    .replace(/^[^a-z0-9]+/i, "")
+    .toUpperCase();
+const alphabetical = [...poems].sort(
+  (a, b) =>
+    sortKey(a).localeCompare(sortKey(b), "en") ||
+    a.title.localeCompare(b.title, "en"),
+);
+const letters = Map.groupBy(alphabetical, (p) =>
+  /^[A-Z]/.test(sortKey(p)) ? sortKey(p)[0] : "Other",
+);
+page(
+  "/first-lines/",
+  "Index of first lines",
+  `Browse the opening lines of ${poems.length} poems by Chad T. in alphabetical order. Follow a remembered line to the full poem in Crown of Phases.`,
+  intro(
+    "Crown of Phases",
+    "First lines",
+    "An alphabetical index of the opening line of every poem.",
+  ) +
+    `<div class="wrap opening-lines">
+<nav aria-label="Jump to a first letter" class="alphabet" id="letters">${[...letters.keys()].map((l) => `<a href="#letter-${l}">${l}</a>`).join("")}</nav>
+${[...letters]
+  .map(
+    ([
+      l,
+      items,
+    ]) => `<section><h2 id="letter-${l}" tabindex="-1">${l}</h2><ul>${items.map((p) => `<li><a href="${poemUrl(p)}"><span>${e(p.lines[0])}</span><em>${e(p.title)}</em></a></li>`).join("")}</ul>
+<a href="#letters" class="back-letters">Back to letters ↑</a></section>`,
+  )
+  .join("")}</div>`,
+  "Poems",
+  { name: "First lines", items: poemList(alphabetical) },
 );
 page(
   "/404.html",
@@ -369,7 +429,7 @@ write(
 );
 write(
   "feed.xml",
-  `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Crown of Phases</title><link>${domain}/</link><description>Original poetry by Chad T.</description>${poems.map((p) => `<item><title>${e(p.title)}</title><link>${domain + poemUrl(p)}</link><guid>${domain + poemUrl(p)}</guid><dc:creator>Chad T.</dc:creator><dc:date>${p.date}</dc:date><description>${e(initial(p))}</description></item>`).join("\n")}</channel></rss>`,
+  `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><atom:link href="${domain}/feed.xml" rel="self" type="application/rss+xml"/><language>en</language><title>Crown of Phases</title><link>${domain}/</link><description>Original poetry by Chad T.</description>${poems.map((p) => `<item><title>${e(p.title)}</title><link>${domain + poemUrl(p)}</link><guid>${domain + poemUrl(p)}</guid><dc:creator>Chad T.</dc:creator><dc:date>${p.date}</dc:date><description>${e(initial(p))}</description></item>`).join("\n")}</channel></rss>`,
 );
 write(
   "assets/index.json",

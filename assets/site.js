@@ -35,6 +35,9 @@
   document.addEventListener("focusin", (ev) => {
     if (!ev.target.closest(".top")) menu(false);
   });
+  matchMedia("(max-width: 940px)").addEventListener?.("change", () =>
+    menu(false),
+  );
   const savedKey = "crown.saved.v1";
   const storage = {
     get(key) {
@@ -62,8 +65,8 @@
     }
   }
   let saves = stored();
-  function updateSaves() {
-    for (const btn of $$("[data-save]")) {
+  function updateSaves(container = document) {
+    for (const btn of $$("[data-save]", container)) {
       const enabled = saves.has(btn.dataset.save);
       btn.setAttribute("aria-pressed", String(enabled));
       btn.title = enabled ? "Remove from saved" : "Save poem";
@@ -91,7 +94,9 @@
     updateSaves();
     onChange();
   }
-  window.addEventListener("storage", refresh);
+  window.addEventListener("storage", (ev) => {
+    if (ev.key == null || ev.key === savedKey) refresh();
+  });
   window.addEventListener("pageshow", (ev) => {
     if (ev.persisted) refresh();
   });
@@ -117,14 +122,53 @@
   });
   let catalog;
   const data = () =>
-    (catalog ??= fetch("/assets/index.json").then((v) => {
-      if (!v.ok) throw Error();
-      return v.json();
-    }));
-  const view = $("[data-library]");
+    (catalog ??= fetch("/assets/index.json", { cache: "no-cache" }).then(
+      (v) => {
+        if (!v.ok) throw Error();
+        return v.json();
+      },
+    ));
+  const view = $('[data-library="all"], [data-library="saved"]');
   const reader = $("[data-poem]");
   const saved = view?.dataset.library === "saved";
   const form = $("#filters");
+  const filters = ["q", "collection", "theme", "sort"];
+  function context() {
+    // Keep campaign parameters and unrelated URL data out of poem links.
+    const search = new URLSearchParams(location.search);
+    const params = new URLSearchParams();
+    for (const name of [...filters, "show", "from"]) {
+      if (search.get(name)) params.set(name, search.get(name));
+    }
+    return params;
+  }
+  function archiveContext() {
+    const query = context();
+    query.delete("from");
+    if (saved || query.size) query.set("from", saved ? "saved" : "archive");
+    return query;
+  }
+  // The anchor stays canonical for crawling, copying, and opening in another tab.
+  // Carry the active reading order only when continuing in the same tab.
+  document.addEventListener("click", (ev) => {
+    if (
+      ev.defaultPrevented ||
+      ev.button !== 0 ||
+      ev.metaKey ||
+      ev.ctrlKey ||
+      ev.altKey ||
+      ev.shiftKey
+    )
+      return;
+    const link = ev.target.closest("a[data-collection], #results .card a");
+    if (!link || !link.pathname.startsWith("/poetry/")) return;
+    const params = link.dataset.collection
+      ? new URLSearchParams({ collection: link.dataset.collection })
+      : archiveContext();
+    if (!params.size) return;
+    ev.preventDefault();
+    location.assign(link.pathname + "?" + params.toString());
+  });
   const normalize = (s) =>
     s
       .normalize("NFKD")
@@ -133,6 +177,51 @@
       .toLocaleLowerCase("en")
       .replace(/[^\p{L}\p{N}]+/gu, " ")
       .trim();
+  const searchText = new WeakMap();
+  function searchable(poem) {
+    if (!searchText.has(poem)) {
+      searchText.set(
+        poem,
+        normalize(poem.title + " " + poem.text + " " + poem.themes.join(" ")),
+      );
+    }
+    return searchText.get(poem);
+  }
+  const openings = new WeakMap();
+  function excerpt(card, poem, query) {
+    const paragraph = $("p", card);
+    if (openings.has(paragraph)) {
+      paragraph.replaceChildren(...openings.get(paragraph));
+      openings.delete(paragraph);
+    }
+    if (query.length < 3 || normalize(poem.title).includes(query)) return;
+    // Locate the matching words in the original text, preserving spelling,
+    // punctuation and curly apostrophes even for an accent-insensitive query.
+    const words = [
+      ...poem.text.matchAll(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’‘]*/gu),
+    ];
+    const normalized = words.map((word) => normalize(word[0])).join(" ");
+    const offset = normalized.indexOf(query);
+    if (offset < 0) return;
+    const first = normalized.slice(0, offset).split(" ").length - 1;
+    const last = first + query.split(" ").length - 1;
+    if (!words[first] || !words[last]) return;
+    const start = first > 6 ? words[first - 6].index : 0;
+    const end = words[last + 7]?.index;
+    const mark = document.createElement("mark");
+    mark.textContent = poem.text.slice(
+      words[first].index,
+      words[last].index + words[last][0].length,
+    );
+    openings.set(paragraph, [...paragraph.childNodes]);
+    paragraph.replaceChildren(
+      (start ? "… " : "") + poem.text.slice(start, words[first].index),
+      mark,
+      poem.text
+        .slice(words[last].index + words[last][0].length, end)
+        .trimEnd() + (end ? " …" : ""),
+    );
+  }
   function filter(index, params, onlySaved) {
     const q = normalize(params.get("q") || ""),
       theme = params.get("theme"),
@@ -143,10 +232,7 @@
         (!onlySaved || saves.has(p.slug)) &&
         (!c || (Array.isArray(members) && members.includes(p.slug))) &&
         (!theme || p.themes.includes(theme)) &&
-        (!q ||
-          normalize(p.title + " " + p.text + " " + p.themes.join(" ")).includes(
-            q,
-          )),
+        (!q || searchable(p).includes(q)),
     );
     if (params.get("sort") === "title")
       rows.sort((a, b) => a.title.localeCompare(b.title, "en"));
@@ -165,10 +251,11 @@
       );
     const more = $("#more"),
       clear = $("#clear"),
-      keys = ["q", "collection", "theme", "sort"];
+      info = $(".result-info");
+    $(".random", info).hidden = true;
     const params = () => {
       const out = new URLSearchParams();
-      for (const k of keys) {
+      for (const k of filters) {
         const v = form.elements.namedItem(k).value.trim();
         if (v) out.set(k, v);
       }
@@ -176,94 +263,137 @@
     };
     const resetFromURL = () => {
       const url = new URLSearchParams(location.search);
-      for (const k of keys) {
+      for (const k of filters) {
         const field = form.elements.namedItem(k);
         field.value = url.get(k) || "";
         if (field.selectedIndex === -1) field.selectedIndex = 0;
       }
     };
     resetFromURL();
-    data()
-      .then((index) => {
-        function draw() {
-          const query = params();
-          currentRows = filter(index, query, saved);
-          const n = currentRows.length;
-          const limit = Math.max(
-            18,
-            Number(new URLSearchParams(location.search).get("show")) || 18,
-          );
-          if (limit > 18) query.set("show", String(limit));
-          clear.hidden = !keys.some((k) => query.has(k));
-          $("#count").textContent = n + (n === 1 ? " poem" : " poems");
-          $(".random").hidden = !n;
-          const noSaves = saved && !index.poems.some((p) => saves.has(p.slug));
-          $("#empty").hidden = !!n || noSaves;
-          if (saved) $("#no-saves").hidden = !noSaves;
-          more.hidden = n <= limit;
-          query.set("from", saved ? "saved" : "archive");
-          const visible = currentRows.slice(0, limit).map((p) => {
-            const node = cards.get(p.slug);
-            $("h3 a", node).href = poemURL(p, query);
-            return node;
-          });
-          const focused = results.contains(document.activeElement)
-            ? document.activeElement
-            : null;
-          const i = focused
-            ? Array.from(results.children).indexOf(focused.closest(".card"))
-            : -1;
-          results.replaceChildren(...visible);
-          if (focused)
-            (focused.isConnected
-              ? focused
-              : visible[Math.min(i, n - 1)]?.querySelector("button") ||
-                $("#find")
-            ).focus({ preventScroll: true });
-          results.classList.add("ready");
-        }
-        function apply(event, show = 18) {
-          event?.preventDefault();
-          const query = params();
-          if (show > 18) query.set("show", show);
-          const url = location.pathname + (query.size ? "?" + query : "");
-          history.replaceState(null, "", url);
-          draw();
-        }
-        form.addEventListener("submit", apply);
-        form.addEventListener("input", apply);
-        clear.addEventListener("click", () => {
-          form.reset();
-          apply();
-          $("#find").focus();
-        });
-        more.addEventListener("click", () => {
-          const old = results.childElementCount;
-          apply(null, old + 18);
-          results.children[old]
-            ?.querySelector("a")
-            ?.focus({ preventScroll: true });
-        });
-        onChange = () => {
-          resetFromURL();
-          draw();
-        };
-        addEventListener("popstate", onChange);
+    let draw,
+      loading = false;
+    function showSavedState(empty) {
+      if (!saved) return;
+      form.hidden = empty;
+      info.hidden = empty;
+      $("#no-saves").hidden = !empty;
+    }
+    function fallback() {
+      form.hidden = info.hidden = more.hidden = true;
+      $("#empty").hidden = true;
+      // The HTML contains the complete index. Offer every matching card even
+      // when the search request fails or a cached index predates a release.
+      draw = () => {
+        const visible = [...cards.values()].filter(
+          (node) => !saved || saves.has(node.dataset.id),
+        );
+        results.replaceChildren(...visible);
+        results.classList.add("ready");
+        updateSaves(results);
+        if (saved) $("#no-saves").hidden = visible.length > 0;
+      };
+      draw();
+      note("Search is unavailable. You can still browse the poems.");
+    }
+    function start() {
+      if (draw) {
         draw();
-        if (location.hash === "#find") $("#find").focus();
-      })
-      .catch(() => {
-        form.hidden = true;
-        note("Search is unavailable. Reload to try again.");
-        if (saved) results.textContent = "Reload to see saved poems.";
-      });
+        return;
+      }
+      if (loading) return;
+      if (saved && !saves.size) {
+        results.replaceChildren();
+        results.classList.add("ready");
+        showSavedState(true);
+        return;
+      }
+      loading = true;
+      data()
+        .then((index) => {
+          if (
+            index.poems.length !== cards.size ||
+            index.poems.some((p) => !cards.has(p.slug))
+          ) {
+            fallback();
+            return;
+          }
+          draw = () => {
+            const query = params();
+            currentRows = filter(index, query, saved);
+            const n = currentRows.length;
+            const limit = Math.max(
+              18,
+              Number(new URLSearchParams(location.search).get("show")) || 18,
+            );
+            clear.hidden = !filters.some((k) => query.has(k));
+            $("#count").textContent = n + (n === 1 ? " poem" : " poems");
+            $(".random").hidden = !n;
+            const noSaves =
+              saved && !index.poems.some((p) => saves.has(p.slug));
+            $("#empty").hidden = !!n || noSaves;
+            showSavedState(noSaves);
+            more.hidden = n <= limit;
+            const term = normalize(query.get("q") || "");
+            const visible = currentRows.slice(0, limit).map((p) => {
+              const card = cards.get(p.slug);
+              excerpt(card, p, term);
+              return card;
+            });
+            const focused = results.contains(document.activeElement)
+              ? document.activeElement
+              : null;
+            const i = focused
+              ? Array.from(results.children).indexOf(focused.closest(".card"))
+              : -1;
+            results.replaceChildren(...visible);
+            updateSaves(results);
+            if (focused)
+              (focused.isConnected
+                ? focused
+                : visible[Math.min(i, n - 1)]?.querySelector("button") ||
+                  (noSaves ? $("#no-saves a") : $("#find"))
+              ).focus({ preventScroll: true });
+            results.classList.add("ready");
+          };
+          function apply(event, show = 18) {
+            event?.preventDefault();
+            const query = params();
+            if (show > 18) query.set("show", show);
+            const url = location.pathname + (query.size ? "?" + query : "");
+            history.replaceState(null, "", url);
+            draw();
+          }
+          form.addEventListener("submit", apply);
+          form.addEventListener("input", apply);
+          clear.addEventListener("click", () => {
+            form.reset();
+            apply();
+            $("#find").focus();
+          });
+          more.addEventListener("click", () => {
+            const old = results.childElementCount;
+            apply(null, old + 18);
+            results.children[old]
+              ?.querySelector("a")
+              ?.focus({ preventScroll: true });
+          });
+          draw();
+          if (location.hash === "#find") $("#find").focus();
+        })
+        .catch(fallback);
+    }
+    onChange = () => {
+      resetFromURL();
+      start();
+    };
+    addEventListener("popstate", onChange);
+    start();
   }
   $(".random")?.addEventListener("click", async (ev) => {
     ev.preventDefault();
     try {
       const rows = currentRows || (await data()).poems;
-      const context = new URLSearchParams(view ? location.search : "");
-      if (view) context.set("from", saved ? "saved" : "archive");
+      const context = view ? archiveContext() : new URLSearchParams();
       if (rows.length)
         location.assign(
           poemURL(rows[Math.floor(Math.random() * rows.length)], context),
@@ -273,14 +403,25 @@
     }
   });
   if (reader) {
-    const p = new URLSearchParams(location.search);
+    const p = context();
     const key = reader.dataset.poem;
     if (p.has("collection") || p.has("from")) {
+      const target = p.get("collection");
+      const groupLink =
+        !p.has("from") &&
+        target &&
+        $$(".details a").find(
+          (link) => link.pathname === "/collections/" + target + "/",
+        );
+      if (groupLink) {
+        $("#return").href = groupLink.href;
+        $("#return").dataset.collection = target;
+        $("#return").lastChild.textContent = " " + groupLink.textContent;
+      }
       data()
         .then((index) => {
           const fromArchive =
             p.get("from") === "archive" || p.get("from") === "saved";
-          const target = p.get("collection");
           let rows, back, label;
           if (fromArchive) {
             const held = p.get("from") === "saved";
@@ -290,19 +431,16 @@
             back = (held ? "/saved/" : "/poetry/") + (q.size ? "?" + q : "");
             label = held ? "Saved poems" : "Back to poems";
           } else {
-            if (!Array.isArray(index.sequences[target])) return;
+            if (!groupLink || !Array.isArray(index.sequences[target])) return;
             rows = index.sequences[target].map((s) =>
               index.poems.find((v) => v.slug === s),
             );
-            label = $$(".details a").find(
-              (a) => a.pathname === "/collections/" + target + "/",
-            )?.textContent;
-            if (!label) return;
-            back = "/collections/" + target + "/";
           }
           const n = rows.findIndex((v) => v.slug === key);
-          $("#return").href = back;
-          $("#return").lastChild.textContent = " " + label;
+          if (fromArchive) {
+            $("#return").href = back;
+            $("#return").lastChild.textContent = " " + label;
+          }
           if (n < 0) return;
           const nav = $("#turns");
           nav.replaceChildren();
