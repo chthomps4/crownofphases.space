@@ -4,6 +4,11 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { loadCatalog } from "../catalog.mjs";
 
 const origin = "https://crownofphases.space";
+const profiles = [
+  "https://www.instagram.com/crownofphases/",
+  "https://www.facebook.com/Crownofphases/",
+];
+const whySpace = "/about/#why-space";
 const dist = new URL("../dist/", import.meta.url);
 const read = (path) => readFileSync(new URL(path.slice(1), dist), "utf8");
 const { poems, collections } = loadCatalog();
@@ -88,6 +93,12 @@ function linkedData(html, path) {
 }
 
 function checkPoem(html, path, h1, title, nodes, poem) {
+  const source = html.match(/<p class="post-links">(.*?)<\/p>/s)?.[1] ?? "";
+  assert.deepEqual(
+    tags(source, "a").map((a) => a.href),
+    poem.facebook,
+    path + " changed the original post links",
+  );
   assert.equal(h1, poem.title, path + " heading differs from title");
   assert(title.includes(poem.title), path + " title omits poem name");
   const verse = html.match(
@@ -157,6 +168,19 @@ for (const file of files) {
   );
   const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), (m) => m[1]);
   assert.equal(new Set(ids).size, ids.length, path + " duplicate element ID");
+  const footer = tags(html.split("<footer")[1] || "", "a").map((a) => a.href);
+  for (const url of [...profiles, whySpace]) {
+    assert(footer.includes(url), path + " missing footer link " + url);
+  }
+  if (path === "/" || path === "/about/") {
+    const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)[1];
+    const hrefs = tags(main, "a").map((a) => a.href);
+    for (const url of profiles) {
+      assert(hrefs.includes(url), path + " missing profile link " + url);
+    }
+    assert(main.includes("divine feminine"), path + " missing site meaning");
+    if (path === "/") assert(hrefs.includes(whySpace), "Missing note link");
+  }
   const links = new Set();
   pages.set(path, { ids: new Set(ids), links });
   for (const tag of ["a", "link", "script", "img", "form", "source"]) {
@@ -209,6 +233,8 @@ for (const file of files) {
   assert(nodes.length, path + " missing JSON-LD");
   const web = nodes.find((n) => n["@type"] === "WebSite");
   assert.equal(web?.name, "Crown of Phases", path + " missing site identity");
+  for (const url of profiles)
+    assert(web.sameAs?.includes(url), path + " missing site profile " + url);
   const profile = nodes.find((n) => n["@type"] === "Person");
   assert.equal(profile?.url, origin + "/about/", path + " missing author URL");
   const current = nodes.find(

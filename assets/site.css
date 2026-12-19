@@ -731,6 +731,126 @@ a:hover .i-arrow {
   margin-left: 0.25rem;
   color: var(--gold);
 }
+.profiles,
+.profiles a,
+.skyline .wrap,
+.skyline-note {
+  display: flex;
+  align-items: center;
+}
+.profiles {
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+}
+.foot .profiles {
+  margin-top: 0.55rem;
+}
+.profiles a {
+  min-height: 44px;
+  gap: 0.5rem;
+  font: 0.94rem/1.4 var(--ui);
+  color: var(--cream);
+  text-decoration: none;
+}
+.profiles .icon {
+  width: 20px;
+  margin: 0;
+  color: var(--gold);
+}
+.profiles a:hover,
+.skyline-note:hover {
+  text-decoration: underline;
+}
+.skyline {
+  color: var(--cream);
+  background: var(--night);
+  border-top: 1px solid var(--lightline);
+}
+.skyline .wrap {
+  justify-content: space-between;
+  gap: 0.35rem 1.6rem;
+  padding-block: 0.85rem;
+}
+.skyline-note {
+  min-height: 44px;
+  gap: 1.1rem;
+  font: 1.06rem/1.45 var(--text);
+  text-decoration: none;
+  text-wrap: pretty;
+}
+.skyline-note span {
+  font: 500 1.8rem/1.2 var(--display);
+  white-space: nowrap;
+}
+.skyline-note span,
+.skyline-note .icon {
+  color: var(--gold);
+}
+.skyline .profiles {
+  flex-shrink: 0;
+}
+.sky-note {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.sky-note .phases {
+  margin-top: 1.2rem;
+  color: var(--rust);
+  width: 11rem;
+}
+.sky-letter {
+  max-width: 47ch;
+  font: clamp(1.25rem, 1.8vw, 1.5rem)/1.55 var(--text);
+  text-wrap: pretty;
+}
+.sky-letter p + p {
+  margin-top: 0.8em;
+}
+.sky-letter .signature {
+  font: italic 500 1.8rem/1.2 var(--display);
+}
+.sky-letter a {
+  display: inline-block;
+  padding-block: 0.75rem;
+  font: 1rem/1.5 var(--ui);
+  color: var(--rust);
+}
+@media (max-width: 940px) {
+  .skyline .wrap {
+    flex-direction: column;
+    text-align: center;
+  }
+  .skyline .profiles {
+    justify-content: center;
+  }
+}
+@media (max-width: 700px) {
+  .skyline-note {
+    display: block;
+    max-width: 30ch;
+    font-size: 1rem;
+    text-wrap: balance;
+  }
+  .skyline-note span {
+    display: block;
+    margin-bottom: 0.4rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .skyline-note .icon {
+    display: none;
+  }
+  .skyline {
+    padding-top: 0.4rem;
+  }
+  .sky-note {
+    grid-template-columns: 1fr;
+  }
+}
 .legal {
   grid-column: 1/-1;
   border-top: 1px solid var(--lightline);

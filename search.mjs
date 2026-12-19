@@ -2,6 +2,7 @@
 // publication distinct so that a collection, a poem and its URL resolve cleanly.
 export const domain = "https://crownofphases.space";
 export const facebook = "https://www.facebook.com/Crownofphases/";
+export const instagram = "https://www.instagram.com/crownofphases/";
 const site = domain + "/#website";
 const author = domain + "/about/#author";
 const ref = (id) => ({ "@id": id });
@@ -22,7 +23,7 @@ const website = {
   name: "Crown of Phases",
   author: ref(author),
   inLanguage: "en",
-  sameAs: [facebook],
+  sameAs: [facebook, instagram],
 };
 
 const readings = {

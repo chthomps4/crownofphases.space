@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import { loadCatalog } from "./catalog.mjs";
 const { poems, collections } = loadCatalog();
-import { domain, facebook, graph, poemDescription } from "./search.mjs";
+import { domain, facebook, instagram, graph, poemDescription } from "./search.mjs";
 const poemList = (items) => items.map((p) => [p.title, poemUrl(p)]);
 const poemUrl = (p) => "/poetry/" + p.slug + "/";
 const sequenceUrl = (c) => "/collections/" + c.slug + "/";
@@ -46,6 +46,10 @@ const paths = {
   arrow: "M3 12h17m-6-6 6 6-6 6",
   back: "M21 12H4m6 6-6-6 6-6",
   external: "M5 19 19 5M6 5h13v13",
+  instagram:
+    "M8 2.5h8A5.5 5.5 0 0 1 21.5 8v8a5.5 5.5 0 0 1-5.5 5.5H8A5.5 5.5 0 0 1 2.5 16V8A5.5 5.5 0 0 1 8 2.5Zm8.3 9.5a4.3 4.3 0 1 1-8.6 0 4.3 4.3 0 0 1 8.6 0Zm1.2-5.5h.15",
+  facebook:
+    "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 22V9.5C12 7 13.4 6 16 6m-7 6h6.5",
   bookmark: "M6 3h12v18l-6-4-6 4Z",
   shuffle:
     "M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.5 5-4m4-5c1-1.8 2-3 4-3h3m-3-3 3 3-3 3",
@@ -69,8 +73,13 @@ function header(active) {
  <a class="saved" href="/saved/" aria-label="Saved poems" ${active === "Saved" ? 'aria-current="page"' : ""}>${icon("bookmark")}<span>Saved</span></a>
  <button id="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu">${icon("menu")}${icon("close")}</button></div></div></header>`;
 }
-const footer = `<footer class="foot"><div class="wrap"><div>${brand}<p>Original poetry by <a href="/about/">Chad T.</a></p></div><nav aria-label="More from Crown of Phases"><a href="/poetry/">All poems</a><a href="/first-lines/">First lines</a><a href="/collections/">Collections</a><a href="/collections/after-hours/">After Hours</a><a href="/saved/">Saved poems</a></nav>
-<nav aria-label="Elsewhere"><a href="${facebook}">Crown on Facebook ${icon("external")}</a><a href="https://www.parallaxhearts.org/music/">Parallax Hearts music ${icon("external")}</a><a href="/feed.xml">Poetry feed</a></nav>
+const profiles = `<div class="profiles">
+ <a href="${instagram}" rel="external" aria-label="Crown of Phases on Instagram">${icon("instagram")} Instagram</a>
+ <a href="${facebook}" rel="external" aria-label="Crown of Phases on Facebook">${icon("facebook")} Facebook</a>
+</div>`;
+const whySpace = "/about/#why-space";
+const footer = `<footer class="foot"><div class="wrap"><div>${brand}<p>Original poetry by <a href="/about/">Chad T.</a></p>${profiles}</div><nav aria-label="More from Crown of Phases"><a href="/poetry/">All poems</a><a href="/first-lines/">First lines</a><a href="/collections/">Collections</a><a href="/collections/after-hours/">After Hours</a><a href="/saved/">Saved poems</a></nav>
+<nav aria-label="Elsewhere"><a href="/about/">About the poet</a><a href="${whySpace}">Why .space?</a><a href="/feed.xml">Poetry feed</a><a href="https://www.parallaxhearts.org/music/">Parallax Hearts music ${icon("external")}</a></nav>
 <div class="legal">© Chad T. · All rights reserved.<a href="#top">Back to top ↑</a></div></div></footer>`;
 // New deployments immediately load the current script and styles even
 // when a browser still has cached assets from an older daily edition.
@@ -191,6 +200,10 @@ const home = `<section class="hero"><div class="wrap spread">
  <div class="pager needs-js"><button type="button" data-slide="-1" aria-label="Previous featured poem">${icon("back")}</button><span><b id="current">01</b> <i></i> ${String(features.length).padStart(2, "0")}</span><button type="button" data-slide="1" aria-label="Next featured poem">${icon("arrow")}</button></div>
  </div>
  </div></section>
+<div class="skyline"><div class="wrap">
+ <a class="skyline-note" href="${whySpace}"><span>Why <i>.space</i>?</span> For the divine feminine, as vast as the night sky. ${icon("arrow")}</a>
+ ${profiles}
+</div></div>
 <section class="wrap part new"><div class="section-top"><h2>Latest poems</h2><a href="/poetry/">All ${poems.length} poems ${icon("arrow")}</a></div>
 <div class="grid">${poems
   .slice(0, 3)
@@ -353,12 +366,21 @@ for (const [i, p] of poems.entries()) {
 page(
   "/about/",
   "About Chad T.",
-  "Meet Chad T., the poet behind Crown of Phases and the music of Parallax Hearts.",
+  "Meet Chad T., the poet behind Crown of Phases and the music of Parallax Hearts. Read why he chose .space for poems about the divine feminine.",
   `<section class="about"><div class="wrap"><p class="byline">About the poet</p><h1>Chad T.</h1>
 <p>Chad T. writes Crown of Phases, a collection of poems about women’s lives, love, desire and loss. In <a href="/poetry/one-ticket/">One Ticket</a>, a woman goes to hear a band on her own. In <a href="/poetry/her-tone/">Her Tone</a>, she drives past her own house, looking for the words to tell a man he hurt her.</p>
 <p>There’s also the woman who <a href="/poetry/body-english/">steers a bowling ball with her hips</a>.</p>
 <p>The music came first. In <a href="/collections/same-weather/">Same Weather</a>, six poems trace the connection between Crown of Phases and <a href="https://www.parallaxhearts.org/author/chad-t">Chad’s music as Parallax Hearts</a>.</p>
-<div class="actions"><a class="btn" href="/poetry/">Read the poems ${icon("arrow")}</a><a href="${facebook}">Crown on Facebook ${icon("external")}</a></div></div></section>
+<div class="actions"><a class="btn" href="/poetry/">Read the poems ${icon("arrow")}</a>${profiles}</div></div></section>
+<section id="why-space" class="wrap sky-note" aria-labelledby="why-space-title">
+ <div><h2 id="why-space-title">Why <i>.space</i>?</h2>${phases}</div>
+ <div class="sky-letter">
+  <p>To me, the divine feminine is cosmic. That’s why I chose <i>.space</i>.</p>
+  <p>I love that one word can hold every star in the sky and still mean a Thursday evening a woman keeps for herself.</p>
+  <p class="signature">— Chad T.</p>
+  <a href="/poetry/new-moon-thursday/">Read <i>New Moon, Thursday</i> ${icon("arrow")}</a>
+ </div>
+</section>
 <section class="wrap part reading-guide"><h2>Finding a poem</h2>
 <dl>
 <dt>Where should I start?</dt>
@@ -368,7 +390,7 @@ page(
 <dt>How do I keep a poem?</dt>
 <dd>Tap the bookmark beside a poem. <a href="/saved/">Saved poems</a> stay in this browser. To take a poem to another device, use the share button on its page.</dd>
 <dt>Where can I read new work?</dt>
-<dd>The <a href="/poetry/">archive</a> opens with the newest poems. Follow the <a href="/feed.xml">RSS feed</a> in a feed reader or visit <a href="${facebook}">Crown of Phases on Facebook</a>.</dd>
+<dd>The <a href="/poetry/">archive</a> opens with the newest poems. Subscribe to the <a href="/feed.xml">RSS feed</a> or follow Crown of Phases on <a href="${instagram}">Instagram</a> and <a href="${facebook}">Facebook</a>.</dd>
 </dl></section>`,
   "About",
   { name: "Chad T." },
