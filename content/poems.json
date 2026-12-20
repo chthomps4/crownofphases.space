@@ -1,5 +1,128 @@
 [
   {
+    "slug": "a-sample",
+    "title": "A Sample",
+    "lines": [
+      "The woman at the perfume counter",
+      "suggested she put a little",
+      "wherever she liked",
+      "to be kissed.",
+      "",
+      "She looked at me.",
+      "",
+      "Then at the security camera.",
+      "",
+      "Then asked for a sample",
+      "to take home."
+    ],
+    "date": "2026-12-20",
+    "themes": [
+      "Desire",
+      "Humor"
+    ],
+    "italics": [],
+    "collections": [
+      "After Hours"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "94ab5bcc53945352d0376fa73c17a2a6ddf7bc181fe7c70a44f720ad62fc261a"
+  },
+  {
+    "slug": "housekeeping",
+    "title": "Housekeeping",
+    "lines": [
+      "She hung the little sign",
+      "that said",
+      "DO NOT DISTURB",
+      "on the outside",
+      "of our hotel door.",
+      "",
+      "On the inside,",
+      "in her own handwriting,",
+      "",
+      "the same instructions",
+      "",
+      "one word shorter."
+    ],
+    "date": "2026-12-20",
+    "themes": [
+      "Wit",
+      "Intimacy"
+    ],
+    "italics": [],
+    "collections": [
+      "After Hours"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "4e2705ba88674703c2c35891d29119f2773c1f4fa91ef59f715cf0bc2a9d7082"
+  },
+  {
+    "slug": "local-honey",
+    "title": "Local Honey",
+    "lines": [
+      "He kissed a drop of honey",
+      "from the hollow",
+      "at the base of my throat.",
+      "",
+      "Such a little spill",
+      "to take",
+      "that long over.",
+      "",
+      "I looked him",
+      "right in the eye",
+      "",
+      "and tipped the spoon."
+    ],
+    "date": "2026-12-20",
+    "themes": [
+      "Pleasure",
+      "Sensuality",
+      "Choice"
+    ],
+    "italics": [],
+    "collections": [
+      "After Hours"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "13bee77867cdb8b2c5d0acaed92ee3b916b2a1af7e0d23e77ee12169a0aa91cb"
+  },
+  {
+    "slug": "care-instructions",
+    "title": "Care Instructions",
+    "lines": [
+      "She slipped a finger",
+      "inside my collar,",
+      "fished out the little white tag",
+      "and read aloud.",
+      "",
+      "“Remove promptly.”",
+      "",
+      "I’ve since read the label.",
+      "",
+      "She left out quite a bit",
+      "about the dryer."
+    ],
+    "date": "2026-12-20",
+    "themes": [
+      "Wit",
+      "Desire"
+    ],
+    "italics": [],
+    "collections": [
+      "After Hours"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "fc497b409bb0e204c58a1e714a3fc969b1050822b815af99cc7f9b5875c56a5d"
+  },
+  {
     "slug": "silver",
     "title": "Silver",
     "lines": [
