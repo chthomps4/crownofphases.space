@@ -1,5 +1,800 @@
 [
   {
+    "slug": "the-preface",
+    "title": "The Preface",
+    "lines": [
+      "They meant well.",
+      "",
+      "I believe they did.",
+      "",
+      "It’s just occurred to me",
+      "how often I begin",
+      "the story of something",
+      "that hurt me",
+      "",
+      "by making certain",
+      "you like everybody in it."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Memory",
+      "Trust"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "c4a4923947e97eabb742ec30cf888673ac2d21a82203fd4ddccf23e099c2b402"
+  },
+  {
+    "slug": "the-courtesy",
+    "title": "The Courtesy",
+    "lines": [
+      "I’ve spent a good bit",
+      "of my life learning",
+      "to recognize the difference",
+      "between a woman",
+      "wanting me to touch her",
+      "",
+      "and a woman",
+      "allowing me to.",
+      "",
+      "It was considerably later",
+      "that I discovered",
+      "",
+      "I was entitled",
+      "to the distinction."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Choice",
+      "Intimacy"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "eff37ce5ee0f410c8f6fda0c57b27e6e3fb41bd221a8bad4ba65b57b97dc45c1"
+  },
+  {
+    "slug": "the-other-voices",
+    "title": "The Other Voices",
+    "lines": [
+      "Of all the things",
+      "I remember",
+      "about being alone",
+      "with her,",
+      "",
+      "the strangest",
+      "is how clearly",
+      "I can still hear",
+      "the voices of people",
+      "",
+      "who weren’t there."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Memory",
+      "Selfhood"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "4e80fb0d4433d7a3303e64c94163e9ebdfc4a5e93da34b4d3d5d156a6e341400"
+  },
+  {
+    "slug": "a-loose-thread",
+    "title": "A Loose Thread",
+    "lines": [
+      "The button caught",
+      "in a loose thread.",
+      "",
+      "She laughed.",
+      "",
+      "He did, too.",
+      "",
+      "He’d been trying",
+      "to think of a way",
+      "to ask for a minute.",
+      "",
+      "His shirt",
+      "had managed it."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Embodiment",
+      "Human Moments"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "aa4dab06bd1e2ea9958e5c7953a6179ee1b9d93d09d2af3f474db955a0ab714e"
+  },
+  {
+    "slug": "an-extraordinary-effort",
+    "title": "An Extraordinary Effort",
+    "lines": [
+      "I don't know",
+      "that I've ever been",
+      "quite so exhausted",
+      "",
+      "as I was",
+      "trying to feel something",
+      "I'd been assured",
+      "",
+      "came naturally",
+      "to a man."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Selfhood",
+      "Desire"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "9ac4810da92e4a9571cdcaa4e881aada1551fd3bd39891099d826d3109ab53b7"
+  },
+  {
+    "slug": "for-instance",
+    "title": "For Instance",
+    "lines": [
+      "I wish men",
+      "talked a little more",
+      "about sex.",
+      "",
+      "I mean the part",
+      "where one of us says,",
+      "",
+      "I was hoping",
+      "once we started",
+      "I’d want to."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Intimacy",
+      "Trust"
+    ],
+    "italics": [
+      7,
+      8,
+      9
+    ],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "db73aec73098d218ce43e1dfc16b1cdeeb14c34447e487e256fc0ef0beefc9b4"
+  },
+  {
+    "slug": "line-break",
+    "title": "Line Break",
+    "lines": [
+      "I wanted her",
+      "to want me.",
+      "",
+      "God, the trouble",
+      "a man can get himself into",
+      "",
+      "breaking a line",
+      "too soon."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Desire",
+      "Writing Process"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "0ff056522ec379556c469c26998918d45035d46419c478d8111f060141b5cec2"
+  },
+  {
+    "slug": "the-pockets",
+    "title": "The Pockets",
+    "lines": [
+      "I’d learned",
+      "a considerable number",
+      "of things",
+      "a man could do",
+      "with his hands",
+      "to please a woman.",
+      "",
+      "I wish somebody",
+      "had mentioned",
+      "",
+      "I was allowed",
+      "to leave them",
+      "in my pockets."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Choice",
+      "Embodiment"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "91db44ebbb60b2f6713c28b7eb4f4e2fdc788018c28c9038c35bf1cc22dcc913"
+  },
+  {
+    "slug": "in-any-other-circumstance",
+    "title": "In Any Other Circumstance",
+    "lines": [
+      "Had it been",
+      "any other man",
+      "who hurt her,",
+      "",
+      "I’d have known",
+      "exactly what to do",
+      "with my arms."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Relationships",
+      "Separation"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "f69862811c00aa39d0603c9d6b12b90f51ee3af3cec97d0e8d2e08eb5c147cd9"
+  },
+  {
+    "slug": "the-things-i-owe-her",
+    "title": "The Things I Owe Her",
+    "lines": [
+      "I owe her",
+      "an apology.",
+      "",
+      "I owe her",
+      "the truth.",
+      "",
+      "I owe her",
+      "the considerable courtesy",
+      "of allowing her",
+      "to decide",
+      "what she'd like to do",
+      "with both.",
+      "",
+      "For a while there,",
+      "I thought I owed her",
+      "another chance.",
+      "",
+      "I hadn't considered",
+      "what it might cost her",
+      "to have me give her one."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Choice",
+      "Reciprocity"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "5b53249408ba66af889484f3e1e4ea4d9d2c62db6324fe9ba211a157749c9855"
+  },
+  {
+    "slug": "the-selfish-part",
+    "title": "The Selfish Part",
+    "lines": [
+      "I’d like to believe",
+      "I was entirely concerned",
+      "with her feelings",
+      "when she asked me",
+      "if I’d consider",
+      "seeing her again.",
+      "",
+      "There was, however,",
+      "a small, rather",
+      "unflattering moment",
+      "",
+      "in which I thoroughly",
+      "enjoyed discovering",
+      "",
+      "I was still",
+      "somebody she wanted."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Selfhood",
+      "Desire"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "e7dd66774e71c0904d0c56ee32b129c9f014b1cc9b769456639c9c591c158e53"
+  },
+  {
+    "slug": "april",
+    "title": "April",
+    "lines": [
+      "There are things",
+      "she told me over lunch",
+      "that I’m going to",
+      "wonder about in April.",
+      "",
+      "I’d like to know",
+      "how they turn out.",
+      "",
+      "I’m trying to find",
+      "a way to say",
+      "",
+      "keep me posted",
+      "",
+      "without leaving",
+      "the faintest suggestion",
+      "of",
+      "",
+      "wait for me."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Friendship",
+      "Time"
+    ],
+    "italics": [
+      11,
+      17
+    ],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "7c869ba1c10d1830fd1e6c31e96af101cccdfd90efde752c217313805b7e2872"
+  },
+  {
+    "slug": "a-beautiful-woman",
+    "title": "A Beautiful Woman",
+    "lines": [
+      "She was every bit",
+      "as beautiful",
+      "as I remembered.",
+      "",
+      "Funnier, perhaps.",
+      "",
+      "There were several moments",
+      "over lunch",
+      "when I found myself",
+      "quite taken with her.",
+      "",
+      "I wish there were",
+      "a better vocabulary",
+      "for the extraordinary",
+      "number of ways",
+      "",
+      "a man can be moved",
+      "by a woman",
+      "",
+      "without wanting",
+      "to take her home."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Friendship",
+      "Human Moments"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "029aff84aa4b7912a83274b0467d1f27b03e1661dbc8b025bb291eafe91c2a9a"
+  },
+  {
+    "slug": "introductions",
+    "title": "Introductions",
+    "lines": [
+      "I’ve been thinking",
+      "about the man",
+      "she had lunch with today.",
+      "",
+      "How easily",
+      "he laughed with her.",
+      "",
+      "How genuinely interested",
+      "he was in the life",
+      "she’d been living.",
+      "",
+      "How much he cared",
+      "about her feelings.",
+      "",
+      "How honest he was",
+      "about his own.",
+      "",
+      "I think",
+      "she would have liked him",
+      "a great deal",
+      "back then.",
+      "",
+      "I wish she’d",
+      "met him first."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Memory",
+      "Selfhood"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "e8af6bc109e8657da206b727914e27ce82648f432c44861287d13da8fa6d8b02"
+  },
+  {
+    "slug": "the-case-for-her",
+    "title": "The Case for Her",
+    "lines": [
+      "You made",
+      "a rather compelling",
+      "argument",
+      "for how much",
+      "I might enjoy",
+      "her company.",
+      "",
+      "I let you go on",
+      "considerably longer",
+      "than necessary.",
+      "",
+      "I was enjoying yours."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Wit",
+      "Attention"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "02c1cd02773b9884000e09f2797073ed50b61e60eedaa503f1bd47c56d9befc9"
+  },
+  {
+    "slug": "generosity",
+    "title": "Generosity",
+    "lines": [
+      "You were so generous",
+      "with my freedom.",
+      "",
+      "I've never quite",
+      "worked up the nerve",
+      "to tell you",
+      "",
+      "there was a selfish",
+      "little part of me",
+      "that would have been",
+      "absolutely delighted",
+      "",
+      "by a momentary lapse",
+      "in your generosity."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Freedom",
+      "Desire"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "8ea8ffdf3f6cee055ad21405da725800f6aa327cf2814fae2b19dd83ee3c05d2"
+  },
+  {
+    "slug": "the-arithmetic",
+    "title": "The Arithmetic",
+    "lines": [
+      "I realized this morning",
+      "I’ve begun doing",
+      "the arithmetic backwards.",
+      "",
+      "I knew what time",
+      "it was",
+      "where you were.",
+      "",
+      "I had to count back",
+      "to get home."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Time",
+      "Intimacy"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "58b3316b006c1328836689b1fbb0fed8861dc00f217a268263cd562594666ac1"
+  },
+  {
+    "slug": "an-honest-account",
+    "title": "An Honest Account",
+    "lines": [
+      "I sat across from a beautiful woman today who offered me an opportunity to revisit something I hadn’t gotten particularly right the first time.",
+      "",
+      "There was a great deal about her to admire. There still is.",
+      "",
+      "She was intelligent, funny, thoughtful and considerably braver than I suspect she realized when she asked me the question.",
+      "",
+      "I was touched.",
+      "",
+      "I was flattered.",
+      "",
+      "I was genuinely happy to see her.",
+      "",
+      "And somewhere in the middle of all those perfectly legitimate feelings, I recognized the one I was waiting for.",
+      "",
+      "I knew precisely what it felt like.",
+      "",
+      "I'd experienced it that morning.",
+      "",
+      "Reading a message about absolutely nothing",
+      "",
+      "from you."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Attention",
+      "Relationships"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "ae468a63eee37c002d883a09ed01f2abcacff4a9f1799c4b4f0be804504945f3"
+  },
+  {
+    "slug": "the-distance-between",
+    "title": "The Distance Between",
+    "lines": [
+      "There have been times",
+      "when I’ve held a woman",
+      "in my arms",
+      "",
+      "and wondered",
+      "how much closer",
+      "I’d need to get",
+      "to feel something.",
+      "",
+      "And here you are,",
+      "",
+      "several thousand miles away,",
+      "",
+      "telling me",
+      "about your afternoon."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Intimacy",
+      "Separation"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "535d6cfba527561f06f4caf97b81fba07aec531d7298accaff48fa747d51a082"
+  },
+  {
+    "slug": "a-perfectly-reasonable-suggestion",
+    "title": "A Perfectly Reasonable Suggestion",
+    "lines": [
+      "I have entertained",
+      "the possibility",
+      "of directing my attention",
+      "elsewhere.",
+      "",
+      "I’ve discussed it",
+      "at considerable length",
+      "with myself.",
+      "",
+      "You’d have enjoyed",
+      "the conversation.",
+      "",
+      "There I go again."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Wit",
+      "Desire"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "8603bcfd7a4fbebc5a97d99fbd4aa66f53a820b16f97bba64f994465689a3be2"
+  },
+  {
+    "slug": "somewhere-below-the-neck",
+    "title": "Somewhere Below the Neck",
+    "lines": [
+      "I’ve spent years",
+      "developing the ability",
+      "to articulate",
+      "what I’m feeling.",
+      "",
+      "Then you put",
+      "your hand",
+      "on the back of my neck",
+      "",
+      "and a considerably",
+      "less educated",
+      "part of me",
+      "",
+      "makes an exceptionally",
+      "good point."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Embodiment",
+      "Sensuality"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "ad507262f9f35542fb9e76c766f66a38eb376a5eeae7328d544394cea1a8d01d"
+  },
+  {
+    "slug": "a-difference-of-opinion",
+    "title": "A Difference of Opinion",
+    "lines": [
+      "My head has presented",
+      "several perfectly",
+      "legitimate objections",
+      "to wanting you",
+      "as much as I do.",
+      "",
+      "My mouth",
+      "has requested",
+      "",
+      "the opportunity",
+      "to speak with yours",
+      "privately."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Wit",
+      "Mutual desire"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "5ada893d66be207849037c5a8ee9689ee89ca717d22288856dd2a72aef7e1cac"
+  },
+  {
+    "slug": "without-persuasion",
+    "title": "Without Persuasion",
+    "lines": [
+      "I think perhaps",
+      "one of the most intimate",
+      "things I could ever",
+      "tell you",
+      "",
+      "is how little effort",
+      "it takes",
+      "to want you.",
+      "",
+      "Especially",
+      "if you understood",
+      "",
+      "how much effort",
+      "I once believed",
+      "it was supposed to take."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Desire",
+      "Trust"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "f1bf68e1a2730440b0c16cd40df44fea2c837e097eb12e34c2f749fea03255f4"
+  },
+  {
+    "slug": "the-luxury",
+    "title": "The Luxury",
+    "lines": [
+      "I wonder",
+      "if you have any idea",
+      "what an extraordinary",
+      "relief it is",
+      "",
+      "to have to remind myself",
+      "",
+      "to take my time",
+      "with you."
+    ],
+    "date": "2026-12-24",
+    "themes": [
+      "Mutual desire",
+      "Pleasure"
+    ],
+    "italics": [],
+    "collections": [
+      "The Courtesy"
+    ],
+    "facebook": [],
+    "music": [],
+    "debut": "website",
+    "hash": "3e94837db9952f87f8076305d4353232bb67ef74fd2c89272584887a2b856c24"
+  },
+  {
     "slug": "acoustics",
     "title": "Acoustics",
     "lines": [

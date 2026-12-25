@@ -1920,3 +1920,119 @@ input::placeholder {
     display: none;
   }
 }
+
+/* Collection volumes. Single-poem links keep the reader’s text controls. */
+.volume-list {
+  list-style: none;
+  margin: auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem 3rem;
+}
+.volume-list li {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+.volume-list li:target {
+  border-color: var(--rust);
+}
+.volume-list h2 {
+  font: 500 2.1rem/1.15 var(--display);
+  color: var(--rust);
+  margin: 0 0 .55rem;
+}
+.volume-list li > a {
+  font: 1.12rem/1.35 var(--text);
+}
+.volume-list a,
+.pair-tools a,
+.vol-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  justify-content: space-between;
+  gap: .4rem;
+  text-decoration: none;
+}
+.volume-list a:hover,
+.pair-tools a:hover,
+.vol-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.paired {
+  color: var(--cream);
+  background-image: linear-gradient(#081118c9, var(--dark)), var(--landscape);
+}
+.paired .return {
+  width: fit-content;
+}
+.paired h1 {
+  text-align: center;
+  font: 500 clamp(2.2rem, 5vw, 3.2rem)/1.2 var(--display);
+  margin: 0 0 1.5rem;
+}
+.paired h1 i {
+  font-size: .78em;
+  color: var(--gold);
+}
+.duet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+.duet article {
+  min-width: 0;
+  container-type: inline-size;
+}
+.duet .paper {
+  font-size: clamp(1.12rem, 4.8cqw, 1.58rem);
+  padding: 9% 8.5% 10%;
+  box-shadow: 0 10px 35px #0004;
+}
+.duet .verse {
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+  line-height: 1.3;
+}
+.duet .verse p + p {
+  margin-top: .75em;
+}
+.duet .paper h2 {
+  font: italic 500 1.92em/1.06 var(--display);
+  text-wrap: balance;
+}
+.duet .imprint {
+  font-size: .66em;
+}
+.pair-tools,
+.vol-nav {
+  display: flex;
+  align-items: center;
+  color: var(--gold);
+  margin: .5rem 0 1rem;
+  font-size: .91rem;
+}
+.vol-nav {
+  border-top: 1px solid var(--lightline);
+  padding-top: 1.1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+@media (max-width: 850px) {
+  .paired .wrap {
+    width: min(94%, 35rem);
+  }
+  .paired h1 {
+    margin: .2rem 0 1rem;
+  }
+  .duet {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .vol-nav {
+    font-size: .85rem;
+  }
+}
+

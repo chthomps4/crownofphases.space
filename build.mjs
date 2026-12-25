@@ -210,7 +210,7 @@ const home = `<section class="hero"><div class="wrap spread">
   .map((p) => card(p))
   .join("")}</div></section>
 <section class="ink-section"><div class="wrap"><div class="section-top"><h2>Read by collection</h2><a href="/collections/">All collections ${icon("arrow")}</a></div>
-<div class="grid">${["what-women-know", "women-of-the-moon", "after-hours"].map(sequence).map(collectionTile).join("")}</div></div></section>
+<div class="grid">${["the-courtesy", "what-women-know", "after-hours"].map(sequence).map(collectionTile).join("")}</div></div></section>
 <section class="wrap part"><div class="section-top"><h2>Reader favorites</h2><a href="/about/">About Chad T. ${icon("arrow")}</a></div><div class="grid">${[
   "the-part-i-almost-missed",
   "the-people-who-change-the-light",
@@ -240,6 +240,7 @@ const options = (rows) =>
     .map(([value, text]) => `<option value="${e(value)}">${e(text)}</option>`)
     .join("");
 const order = [
+  "the-courtesy",
   "what-women-know",
   "women-of-the-moon",
   "after-hours",
@@ -292,9 +293,62 @@ page(
   "Collections",
   { name: "Collections", items: shelves.map((c) => [c.name, sequenceUrl(c)]) },
 );
+function pairedEdition(c, list) {
+  if (list.length % 2) throw Error("Incomplete pair in " + c.name);
+  const path = sequenceUrl(c);
+  const pairs = Array.from({ length: list.length / 2 }, (_, i) =>
+    list.slice(i * 2, i * 2 + 2),
+  );
+  const route = (n) => path + n + "/";
+  const contents = pairs.map((pair, i) => {
+    const n = i + 1;
+    const title = c.name + " · Vol. " + n;
+    const heading = pair.map((p) => p.title).join(" / ");
+    const nav = `<nav class="vol-nav" aria-label="Read another volume">
+      ${i ? `<a href="${route(n - 1)}" rel="prev">${icon("back")} Vol. ${n - 1}</a>` : ""}
+      <a href="${path}#vol-${n}">All volumes</a>
+      ${n < pairs.length ? `<a href="${route(n + 1)}" rel="next">Vol. ${n + 1} ${icon("arrow")}</a>` : `<a href="/collections/">Collections ${icon("arrow")}</a>`}
+    </nav>`;
+    page(
+      route(n),
+      title + " — " + heading,
+      heading + ". Two poems by Chad T. from " + title + ".",
+      `<section class="leaf-stage paired"><div class="wrap">
+      <a class="return" href="${path}">${icon("back")} ${e(c.name)}</a>
+      <h1><span class="visually-hidden">${e(c.name)} · </span>Volume ${n} <i>of ${pairs.length}</i></h1>
+      <div class="duet">${pair.map((p) => `<article>${paper(p, true)}
+        <div class="pair-tools"><a href="${poemUrl(p)}" data-collection="${c.slug}">Read separately ${icon("arrow")}</a>${bookmark(p)}</div>
+      </article>`).join("")}</div>${nav}</div></section>`,
+      "Collections",
+      { name: title, items: poemList(pair) },
+    );
+    return `<li id="vol-${n}"><h2><a href="${route(n)}">Volume ${n} ${icon("arrow")}</a></h2>
+      ${pair.map((p) => `<a href="${poemUrl(p)}" data-collection="${c.slug}">${e(p.title)}</a>`).join("")}</li>`;
+  }).join("");
+  page(
+    path,
+    c.name,
+    c.description,
+    `<div class="sequence-intro"><div class="wrap">
+      <a class="return" href="/collections/">${icon("back")} All collections</a>
+      <div class="small">${list.length} poems · ${pairs.length} volumes</div>
+      <h1>${e(c.name)}</h1><p>${e(c.description)}</p>
+      <a class="btn" href="${route(1)}">Read the first pair ${icon("arrow")}</a>
+    </div></div>
+    <section class="wrap part"><h2 class="visually-hidden">Volumes and individual poems</h2>
+    <ol class="volume-list">${contents}</ol></section>`,
+    "Collections",
+    { name: c.name, items: poemList(list) },
+  );
+}
+
 for (const c of collections) {
   const isNight = c.slug === "after-hours";
   const list = c.poems.map(find);
+  if (c.slug === "the-courtesy") {
+    pairedEdition(c, list);
+    continue;
+  }
   const path = sequenceUrl(c);
 
   page(
